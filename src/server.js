@@ -81,6 +81,10 @@ app.use((err, _req, res, _next) => {
   res.status(500).render('error', { message: 'Terjadi kesalahan pada server. Silakan coba lagi.', seo: errorSeo });
 });
 
-app.listen(config.port, () => {
-  console.log(`Neun landing berjalan di http://localhost:${config.port}`);
-});
+export { app };
+
+if (process.env.VERCEL !== '1') {
+  app.listen(config.port, () => {
+    console.log(`Neun landing berjalan di http://localhost:${config.port}`);
+  });
+}
