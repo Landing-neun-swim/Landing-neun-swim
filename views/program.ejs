@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+
+<main class="section">
+    <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a> / <span>Program Renang</span></nav>
+        <h1>Program Kompetisi renang</h1>
+        <p class="lead">Neun Swimming menyediakan kelas untuk berbagai usia dan kemampuan. Pilih program dan
+            level saat mengisi formulir pendaftaran.</p>
+
+        <h2>Pilihan program</h2>
+        <ul class="cards">
+            <% info.programs.forEach(function (p) { %>
+            <li class="card"><h3><%= p.label %></h3></li>
+            <% }); %>
+        </ul>
+
+        <h2>Level renang</h2>
+        <ul class="ticks">
+            <% info.levels.forEach(function (l) { %><li><%= l.label %></li><% }); %>
+        </ul>
+
+        <h2>Biaya dan pembayaran</h2>
+        <p>Biaya administrasi pendaftaran adalah <strong><%= feeText %></strong>.
+            Pembayaran dilakukan melalui Midtrans dan wajib diselesaikan dalam
+            <strong><%= info.paymentWindowHours %></strong> jam sejak pendaftaran dibuat.</p>
+
+        <p><a class="btn btn-primary" href="/daftar">Daftar Sekarang</a></p>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

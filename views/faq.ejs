@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+
+<main class="section">
+    <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a> / <span>Tanya Jawab</span></nav>
+        <h1>Tanya jawab pendaftaran Kompetisi renang</h1>
+        <div class="faq">
+            <% faqs.forEach(function (f) { %>
+            <details>
+                <summary><%= f.question %></summary>
+                <p><%= f.answer %></p>
+            </details>
+            <% }); %>
+        </div>
+        <p><a class="btn btn-primary" href="/daftar">Daftar Sekarang</a></p>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

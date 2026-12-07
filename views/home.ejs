@@ -1,0 +1,96 @@
+<%- include('partials/head') %>
+
+<main>
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <p class="eyebrow">Pendaftaran kompetisi renang</p>
+                <h1>Daftar kompetisi renang di Neun Swimming, selesai dalam beberapa menit</h1>
+                <p class="lead">Masuk dengan akun Google, isi formulir, lalu bayar biaya administrasi
+                    <strong><%= feeText %></strong> melalui Midtrans. Bukti pendaftaran dan
+                    pembayaran langsung tersedia setelah pembayaran lunas.</p>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="/daftar">Daftar Sekarang</a>
+                    <a class="btn btn-ghost" href="/program">Lihat Program</a>
+                </div>
+                <p class="note">Pendaftaran bisa dibuat lebih dulu, pembayaran wajib dilakukan dalam
+                    <strong><%= info.paymentWindowHours %></strong> jam.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 400 320" role="img">
+                    <defs>
+                        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#7fd1f5"/>
+                            <stop offset="1" stop-color="#0b5c8a"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="320" rx="24" fill="url(#g)"/>
+                    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" opacity=".9">
+                        <path d="M-10 120c30 0 30-20 60-20s30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20"/>
+                        <path d="M-10 170c30 0 30-20 60-20s30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20" opacity=".7"/>
+                        <path d="M-10 220c30 0 30-20 60-20s30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20" opacity=".5"/>
+                        <path d="M-10 270c30 0 30-20 60-20s30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20 30 20 60 20 30-20 60-20" opacity=".35"/>
+                    </g>
+                    <circle cx="270" cy="70" r="16" fill="#fff"/>
+                    <path d="M130 92l90-14 30-6" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="cara-daftar">
+        <div class="wrap">
+            <h2>Cara mendaftar kompetisi renang</h2>
+            <ol class="steps">
+                <li><span class="num">1</span><h3>Masuk dengan Google</h3>
+                    <p>Gunakan email Google Anda. Tidak perlu membuat kata sandi baru.</p></li>
+                <li><span class="num">2</span><h3>Isi formulir pendaftaran</h3>
+                    <p>Lengkapi data peserta, program, level renang, dan kontak darurat.</p></li>
+                <li><span class="num">3</span><h3>Bayar via Midtrans</h3>
+                    <p>Bayar biaya administrasi dalam <%= info.paymentWindowHours %> jam
+                        dengan metode yang tersedia di Midtrans.</p></li>
+                <li><span class="num">4</span><h3>Terima bukti</h3>
+                    <p>Bukti pendaftaran dan pembayaran (PDF) dapat diunduh dan dikirim ke email Anda.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="wrap">
+            <h2>Program kompetisi renang</h2>
+            <p class="sub">Pilih kelas yang sesuai usia dan kebutuhan peserta.</p>
+            <ul class="cards">
+                <% info.programs.forEach(function (p) { %>
+                <li class="card">
+                    <h3><%= p.label %></h3>
+                    <p>Tersedia untuk level pemula hingga mahir.</p>
+                </li>
+                <% }); %>
+            </ul>
+            <p><a href="/program">Selengkapnya tentang program &rarr;</a></p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap two">
+            <div>
+                <h2>Pembayaran aman dan transparan</h2>
+                <ul class="ticks">
+                    <li>Pembayaran diproses oleh Midtrans; kami tidak menyimpan data kartu atau rekening Anda.</li>
+                    <li>Status pembayaran diperbarui otomatis begitu pembayaran diterima.</li>
+                    <li>Bukti pendaftaran dan pembayaran dapat diunduh kapan saja dari halaman Akun Saya.</li>
+                </ul>
+            </div>
+            <div class="cta-box">
+                <h2>Siap mulai berenang?</h2>
+                <p>Biaya administrasi pendaftaran <strong><%= feeText %></strong>.</p>
+                <a class="btn btn-primary" href="/daftar">Daftar Sekarang</a>
+                <p class="note"><a href="/faq">Baca tanya jawab</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

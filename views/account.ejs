@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+
+<main class="section">
+    <div class="wrap narrow">
+        <h1>Akun saya</h1>
+        <p class="lead">Masuk sebagai <strong><%= sessionUser.email %></strong>.</p>
+
+        <% if (registrations.length === 0) { %>
+            <p>Belum ada pendaftaran. <a href="/daftar">Daftar sekarang</a>.</p>
+        <% } else { %>
+        <ul class="reg-list">
+            <% registrations.forEach(function (r) { %>
+            <li class="reg">
+                <div class="reg-head">
+                    <strong><%= r.regNumber %></strong>
+                    <span class="badge b-<%= r.status %>"><%= r.statusLabel %></span>
+                </div>
+                <p class="reg-name"><%= r.participantName %> - <%= r.programLabel %></p>
+                <p class="note">
+                    Didaftarkan <%= r.createdText %> &middot; <%= r.feeText %>
+                    <% if (r.pending && r.payable) { %> &middot; bayar sebelum <strong><%= r.deadlineText %></strong><% } %>
+                </p>
+                <div class="cta-row">
+                    <% if (r.pending && r.payable) { %>
+                        <a class="btn btn-primary btn-sm" href="/pembayaran/<%= r.id %>">Bayar Sekarang</a>
+                    <% } %>
+                    <% if (r.paid) { %>
+                        <a class="btn btn-primary btn-sm" href="/bukti/<%= r.id %>">Unduh Bukti</a>
+                    <% } %>
+                    <a class="btn btn-ghost btn-sm" href="/pembayaran/<%= r.id %>">Detail</a>
+                </div>
+            </li>
+            <% }); %>
+        </ul>
+        <% } %>
+
+        <p><a class="btn btn-ghost" href="/daftar">Tambah Pendaftaran</a></p>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

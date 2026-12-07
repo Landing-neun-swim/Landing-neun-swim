@@ -1,0 +1,76 @@
+<%- include('partials/head') %>
+<%
+  const canPay = reg.pending && reg.payable;
+  const snapReady = canPay && reg.snapToken && info.midtransClientKey;
+%>
+<main class="section">
+    <div class="wrap narrow">
+
+        <% if (reg.paid) { %>
+            <div class="alert alert-ok" role="status"><strong>Pembayaran diterima.</strong> Pendaftaran Anda sudah lunas.</div>
+            <h1>Bukti pendaftaran &amp; pembayaran</h1>
+        <% } else if (canPay) { %>
+            <h1>Selesaikan pembayaran</h1>
+            <div class="alert alert-warn" role="status">
+                Bayar sebelum <strong><%= reg.deadlineText %></strong>
+                (sisa <strong id="countdown" data-deadline="<%= reg.deadlineMillis %>">24:00:00</strong>).
+                Setelah itu pendaftaran kedaluwarsa.
+            </div>
+        <% } else { %>
+            <h1>Pendaftaran tidak dapat dibayar</h1>
+            <div class="alert alert-error" role="alert">
+                Status: <strong><%= reg.statusLabel %></strong>. Batas waktu pembayaran sudah
+                lewat atau transaksi dibatalkan. Silakan buat pendaftaran baru.
+            </div>
+            <p><a class="btn btn-primary" href="/daftar">Buat Pendaftaran Baru</a></p>
+        <% } %>
+
+        <% if (payError) { %><div class="alert alert-error" role="alert"><%= payError %></div><% } %>
+
+        <dl class="summary">
+            <div><dt>No. Pendaftaran</dt><dd><%= reg.regNumber %></dd></div>
+            <div><dt>Peserta</dt><dd><%= reg.participantName %></dd></div>
+            <div><dt>Program</dt><dd><%= reg.programLabel %></dd></div>
+            <div><dt>Level</dt><dd><%= reg.swimLevelLabel %></dd></div>
+            <div><dt>Tanggal daftar</dt><dd><%= reg.createdText %></dd></div>
+            <div><dt>Biaya administrasi</dt><dd><%= reg.feeText %></dd></div>
+            <div><dt>Status</dt><dd><span class="badge b-<%= reg.status %>"><%= reg.statusLabel %></span></dd></div>
+            <% if (reg.paid) { %>
+            <div><dt>Dibayar pada</dt><dd><%= reg.paidText %></dd></div>
+            <% if (reg.paymentType) { %><div><dt>Metode</dt><dd><%= reg.paymentType %></dd></div><% } %>
+            <% } %>
+        </dl>
+
+        <% if (reg.paid) { %>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="/bukti/<%= reg.id %>">Unduh Bukti (PDF)</a>
+                <a class="btn btn-ghost" href="/akun">Ke Akun Saya</a>
+            </div>
+            <p class="note">Salinan bukti juga dikirim ke <%= reg.userEmail %> (bila pengiriman email aktif).</p>
+        <% } %>
+
+        <% if (canPay) { %>
+            <% if (!info.midtransClientKey) { %>
+                <p class="alert alert-error" role="alert">Pembayaran belum dikonfigurasi di server (MIDTRANS_CLIENT_KEY kosong).</p>
+            <% } %>
+            <% if (snapReady) { %>
+            <div id="pay-config"
+                 data-token="<%= reg.snapToken %>"
+                 data-sync-url="/pembayaran/<%= reg.id %>/sync"
+                 data-next-url="/pembayaran/<%= reg.id %>">
+                <button type="button" id="pay-button" class="btn btn-primary">Bayar Sekarang</button>
+                <a class="btn btn-ghost" href="/akun">Bayar Nanti</a>
+                <p id="pay-message" class="note" hidden></p>
+            </div>
+            <% } %>
+            <p class="note">Anda dapat kembali kapan saja lewat <a href="/akun">Akun Saya</a> untuk membayar,
+                selama masih dalam batas waktu.</p>
+        <% } %>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+<% if (snapReady) { %><script src="<%= info.snapScriptUrl %>" data-client-key="<%= info.midtransClientKey %>" defer></script><% } %>
+<script src="<%= asset('/js/payment.js') %>" defer></script>
+</body>
+</html>

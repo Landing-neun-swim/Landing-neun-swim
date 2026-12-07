@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="<%= seo.robots %>">
+    <meta name="theme-color" content="#0b5c8a">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="<%= site.siteName %>">
+    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>">
+    <meta property="og:image" content="<%= seo.ogImage %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= seo.title %>">
+    <meta name="twitter:description" content="<%= seo.description %>">
+    <meta name="twitter:image" content="<%= seo.ogImage %>">
+
+    <link rel="stylesheet" href="<%= asset('/css/app.css') %>">
+<% seo.jsonLd.forEach(function (ld) { %>    <script type="application/ld+json"><%- ld %></script>
+<% }); %></head>
+<body>
+<header class="site-header">
+    <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Neun Swimming - Beranda">
+            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#0b5c8a"/>
+                <path d="M4 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M4 26c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3" fill="none" stroke="#7fd1f5" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="21" cy="9" r="3" fill="#fff"/>
+            </svg>
+            <span>Neun Swimming</span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+            <a href="/program">Program</a>
+            <a href="/faq">Tanya Jawab</a>
+            <% if (sessionUser) { %>
+                <a href="/akun">Akun Saya</a>
+                <form action="/keluar" method="post" class="inline">
+                    <button type="submit" class="link-btn" title="<%= sessionUser.email %>">Keluar (<%= sessionUser.firstName %>)</button>
+                </form>
+            <% } else { %>
+                <a href="/masuk">Masuk</a>
+            <% } %>
+            <a class="btn btn-primary btn-sm" href="/daftar">Daftar Sekarang</a>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,111 @@
+<%- include('partials/head') %>
+<%
+  const v = (k) => (values && values[k]) || '';
+  const e = (k) => (errors && errors[k]) || '';
+%>
+<main class="section">
+    <div class="wrap narrow">
+        <h1>Formulir pendaftaran</h1>
+        <p class="lead">Setelah formulir dikirim, Anda akan diarahkan ke halaman pembayaran. Biaya administrasi
+            <strong><%= info.registrationFee.toLocaleString('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }) %></strong>
+            wajib dibayar dalam <strong><%= info.paymentWindowHours %></strong> jam.</p>
+
+        <% if (formError) { %><div class="alert alert-error" role="alert"><%= formError %></div><% } %>
+
+        <form action="/daftar" method="post" class="form" novalidate>
+            <fieldset>
+                <legend>Data peserta</legend>
+
+                <label class="field">
+                    <span>Nama lengkap peserta</span>
+                    <input type="text" name="participantName" maxlength="150" required autocomplete="name" value="<%= v('participantName') %>">
+                    <% if (e('participantName')) { %><small class="err"><%= e('participantName') %></small><% } %>
+                </label>
+
+                <div class="row">
+                    <label class="field">
+                        <span>Tanggal lahir</span>
+                        <input type="date" name="birthDate" required max="<%= today %>" value="<%= v('birthDate') %>">
+                        <% if (e('birthDate')) { %><small class="err"><%= e('birthDate') %></small><% } %>
+                    </label>
+                    <label class="field">
+                        <span>Jenis kelamin</span>
+                        <select name="gender" required>
+                            <option value="">Pilih...</option>
+                            <% info.genders.forEach(function (g) { %>
+                            <option value="<%= g.value %>" <%= v('gender') === g.value ? 'selected' : '' %>><%= g.label %></option>
+                            <% }); %>
+                        </select>
+                        <% if (e('gender')) { %><small class="err"><%= e('gender') %></small><% } %>
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Nomor telepon / WhatsApp</span>
+                    <input type="tel" name="phone" inputmode="tel" required autocomplete="tel" placeholder="08xxxxxxxxxx" value="<%= v('phone') %>">
+                    <% if (e('phone')) { %><small class="err"><%= e('phone') %></small><% } %>
+                </label>
+
+                <label class="field">
+                    <span>Alamat</span>
+                    <textarea name="address" rows="3" maxlength="500" required autocomplete="street-address"><%= v('address') %></textarea>
+                    <% if (e('address')) { %><small class="err"><%= e('address') %></small><% } %>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Program renang</legend>
+                <div class="row">
+                    <label class="field">
+                        <span>Program</span>
+                        <select name="program" required>
+                            <option value="">Pilih...</option>
+                            <% info.programs.forEach(function (p) { %>
+                            <option value="<%= p.value %>" <%= v('program') === p.value ? 'selected' : '' %>><%= p.label %></option>
+                            <% }); %>
+                        </select>
+                        <% if (e('program')) { %><small class="err"><%= e('program') %></small><% } %>
+                    </label>
+                    <label class="field">
+                        <span>Level renang saat ini</span>
+                        <select name="swimLevel" required>
+                            <option value="">Pilih...</option>
+                            <% info.levels.forEach(function (l) { %>
+                            <option value="<%= l.value %>" <%= v('swimLevel') === l.value ? 'selected' : '' %>><%= l.label %></option>
+                            <% }); %>
+                        </select>
+                        <% if (e('swimLevel')) { %><small class="err"><%= e('swimLevel') %></small><% } %>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Kontak darurat &amp; kesehatan</legend>
+                <div class="row">
+                    <label class="field">
+                        <span>Nama kontak darurat</span>
+                        <input type="text" name="emergencyName" maxlength="150" required value="<%= v('emergencyName') %>">
+                        <% if (e('emergencyName')) { %><small class="err"><%= e('emergencyName') %></small><% } %>
+                    </label>
+                    <label class="field">
+                        <span>Telepon kontak darurat</span>
+                        <input type="tel" name="emergencyPhone" inputmode="tel" required value="<%= v('emergencyPhone') %>">
+                        <% if (e('emergencyPhone')) { %><small class="err"><%= e('emergencyPhone') %></small><% } %>
+                    </label>
+                </div>
+                <label class="field">
+                    <span>Catatan kesehatan <em>(opsional)</em></span>
+                    <textarea name="medicalNotes" rows="3" maxlength="1000"
+                              placeholder="Alergi, kondisi medis, atau hal lain yang perlu kami ketahui"><%= v('medicalNotes') %></textarea>
+                    <% if (e('medicalNotes')) { %><small class="err"><%= e('medicalNotes') %></small><% } %>
+                </label>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary">Kirim &amp; lanjut ke pembayaran</button>
+        </form>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

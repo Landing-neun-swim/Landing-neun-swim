@@ -1,0 +1,28 @@
+<footer class="site-footer">
+    <div class="wrap foot">
+        <div>
+            <strong><%= site.siteName %></strong>
+            <p>Neun Swimming Registration System: pendaftaran Kompetisi renang online dengan login Google dan
+                pembayaran aman melalui Midtrans.</p>
+        </div>
+        <div>
+            <strong>Halaman</strong>
+            <ul>
+                <li><a href="/program">Program Renang</a></li>
+                <li><a href="/faq">Tanya Jawab</a></li>
+                <li><a href="/daftar">Daftar Sekarang</a></li>
+            </ul>
+        </div>
+        <% if (site.contact.email || site.contact.phone || site.contact.address) { %>
+        <div>
+            <strong>Kontak</strong>
+            <ul>
+                <% if (site.contact.email) { %><li><%= site.contact.email %></li><% } %>
+                <% if (site.contact.phone) { %><li><%= site.contact.phone %></li><% } %>
+                <% if (site.contact.address) { %><li><%= site.contact.address %></li><% } %>
+            </ul>
+        </div>
+        <% } %>
+    </div>
+    <div class="wrap copy">&copy; <%= new Date().getFullYear() %> <%= site.siteName %>. Semua hak dilindungi.</div>
+</footer>
