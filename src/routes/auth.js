@@ -39,6 +39,9 @@ authRouter.post('/auth/google', express.json({ limit: '20kb' }), async (req, res
 authRouter.post('/auth/login', express.json({ limit: '20kb' }), async (req, res) => {
   try {
     const auth = await backend.loginPassword(req.body?.email, req.body?.password);
+    if (auth.user?.role !== 'USER') {
+      return res.status(403).json({ message: 'Akun admin tidak boleh login di landing.' });
+    }
     res.cookie(COOKIE, auth.token, {
       httpOnly: true,
       secure: config.cookieSecure,
